@@ -49,7 +49,7 @@ function shapeStyle(index: number) {
       :key="index"
       aria-hidden="true"
       data-testid="skeleton-shape"
-      class="animate-pulse bg-slate-200 motion-reduce:animate-none"
+      class="animate-pulse bg-surface-subtle motion-reduce:animate-none"
       :class="shapeClass"
       :style="shapeStyle(index - 1)"
     />
