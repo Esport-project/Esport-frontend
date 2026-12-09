@@ -8,7 +8,7 @@ const meta: Meta<typeof Avatar> = {
   argTypes: {
     name: { control: 'text' },
     src: { control: 'text' },
-    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg', 'xl'] },
+    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg'] },
   },
   args: { name: 'Jan Kowalski' },
 }
@@ -25,4 +25,4 @@ export const BrokenImage: Story = { args: { src: 'https://invalid.example/missin
 export const Small: Story = { args: { size: 'sm' } }
 export const ExtraSmall: Story = { args: { size: 'xs' } }
 export const Large: Story = { args: { size: 'lg' } }
-export const ExtraLarge: Story = { args: { size: 'xl' } }
+export const Loading: Story = { args: { loading: true } }

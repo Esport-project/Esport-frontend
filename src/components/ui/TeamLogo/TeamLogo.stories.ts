@@ -9,7 +9,7 @@ const meta: Meta<typeof TeamLogo> = {
     name: { control: 'text' },
     shortName: { control: 'text' },
     src: { control: 'text' },
-    size: { control: 'radio', options: ['sm', 'md', 'lg'] },
+    size: { control: 'radio', options: ['xs', 'sm', 'md', 'lg'] },
   },
   args: { name: 'Wilki Legnica', shortName: 'WLK' },
 }
@@ -25,3 +25,5 @@ export const FallbackWithoutShortName: Story = { args: { shortName: undefined } 
 export const BrokenLogo: Story = { args: { src: 'https://invalid.example/missing.png' } }
 export const Small: Story = { args: { size: 'sm' } }
 export const Large: Story = { args: { size: 'lg' } }
+export const ExtraSmall: Story = { args: { size: 'xs' } }
+export const Loading: Story = { args: { loading: true } }

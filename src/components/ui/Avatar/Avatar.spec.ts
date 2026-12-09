@@ -69,13 +69,27 @@ describe('Avatar', () => {
     expect(md.classes()).toEqual(expect.arrayContaining(['h-10', 'w-10', 'text-label']))
     const xs = mount(Avatar, { props: { name: 'Jan Kowalski', size: 'xs' } })
     expect(xs.classes()).toEqual(expect.arrayContaining(['h-6', 'w-6', 'text-caption']))
-    const xl = mount(Avatar, { props: { name: 'Jan Kowalski', size: 'xl' } })
-    expect(xl.classes()).toEqual(expect.arrayContaining(['h-16', 'w-16']))
+    const lg = mount(Avatar, { props: { name: 'Jan Kowalski', size: 'lg' } })
+    expect(lg.classes()).toEqual(expect.arrayContaining(['h-12', 'w-12']))
   })
 
   it('is round and uses the muted token for the fallback', () => {
     const wrapper = mount(Avatar, { props: { name: 'Jan Kowalski' } })
     expect(wrapper.classes()).toContain('rounded-full')
     expect(wrapper.classes()).toContain('text-fg-muted')
+  })
+
+  it('uses the line and surface tokens for the fallback', () => {
+    const wrapper = mount(Avatar, { props: { name: 'Jan Kowalski' } })
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['border-line-default', 'bg-surface-subtle']))
+    expect(wrapper.classes()).not.toContain('border-current')
+  })
+
+  it('shows a pulse placeholder in the same size while loading', () => {
+    const wrapper = mount(Avatar, { props: { name: 'Jan Kowalski', size: 'sm', loading: true } })
+    const placeholder = wrapper.find('[data-testid="avatar-loading"]')
+    expect(placeholder.classes()).toEqual(expect.arrayContaining(['h-8', 'w-8', 'rounded-full', 'animate-pulse']))
+    expect(placeholder.attributes('aria-label')).toBe('Ładowanie: Jan Kowalski')
+    expect(wrapper.find('img').exists()).toBe(false)
   })
 })

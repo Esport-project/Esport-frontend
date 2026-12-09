@@ -65,6 +65,8 @@ describe('TeamLogo', () => {
     expect(sm.classes()).toEqual(expect.arrayContaining(['h-8', 'w-8', 'text-caption']))
     const lg = mount(TeamLogo, { props: { name: 'Wilki Legnica', size: 'lg' } })
     expect(lg.classes()).toEqual(expect.arrayContaining(['h-16', 'w-16']))
+    const xs = mount(TeamLogo, { props: { name: 'Wilki Legnica', size: 'xs' } })
+    expect(xs.classes()).toEqual(expect.arrayContaining(['h-6', 'w-6', 'text-caption']))
   })
 
   it('has rounded corners instead of a circle and uses the muted token for the fallback', () => {
@@ -72,5 +74,19 @@ describe('TeamLogo', () => {
     expect(wrapper.classes()).toContain('rounded-md')
     expect(wrapper.classes()).not.toContain('rounded-full')
     expect(wrapper.classes()).toContain('text-fg-muted')
+  })
+
+  it('uses the line and surface tokens for the fallback', () => {
+    const wrapper = mount(TeamLogo, { props: { name: 'Wilki Legnica' } })
+    expect(wrapper.classes()).toEqual(expect.arrayContaining(['border-line-default', 'bg-surface-subtle']))
+    expect(wrapper.classes()).not.toContain('border-current')
+  })
+
+  it('shows a pulse placeholder in the same size while loading', () => {
+    const wrapper = mount(TeamLogo, { props: { name: 'Wilki Legnica', loading: true } })
+    const placeholder = wrapper.find('[data-testid="team-logo-loading"]')
+    expect(placeholder.classes()).toEqual(expect.arrayContaining(['h-12', 'w-12', 'rounded-md', 'animate-pulse']))
+    expect(placeholder.attributes('aria-label')).toBe('Ładowanie: Wilki Legnica')
+    expect(wrapper.find('img').exists()).toBe(false)
   })
 })
