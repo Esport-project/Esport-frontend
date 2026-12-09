@@ -3,7 +3,7 @@ import { mount } from '@vue/test-utils'
 import Badge from './Badge.vue'
 
 const tones = [
-  ['neutral', 'text-fg-muted'],
+  ['neutral', 'text-fg-secondary'],
   ['brand', 'text-brand-fg'],
   ['success', 'text-success-fg'],
   ['warning', 'text-warning-fg'],
@@ -19,7 +19,7 @@ describe('Badge', () => {
 
   it('uses the neutral tone by default', () => {
     const wrapper = mount(Badge, { props: { label: 'Gracz' } })
-    expect(wrapper.classes()).toContain('text-fg-muted')
+    expect(wrapper.classes()).toContain('text-fg-secondary')
   })
 
   it.each(tones)('renders the %s tone with %s', (tone, className) => {
@@ -34,10 +34,12 @@ describe('Badge', () => {
     expect(applied).toEqual(['text-success-fg'])
   })
 
-  it('draws the border in the tone color', () => {
+  it('uses the background and border tokens of the tone', () => {
     const wrapper = mount(Badge, { props: { label: 'Status', tone: 'danger' } })
     expect(wrapper.classes()).toContain('border')
-    expect(wrapper.classes()).toContain('border-current')
+    expect(wrapper.classes()).toContain('border-danger-line')
+    expect(wrapper.classes()).toContain('bg-danger-bg')
+    expect(wrapper.classes()).not.toContain('border-current')
   })
 
   it('uses the caption typography token', () => {
