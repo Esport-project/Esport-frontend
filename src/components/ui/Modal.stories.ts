@@ -60,7 +60,11 @@ export const LongContent: Story = {
     components: { Modal, Button },
     setup: () => {
       const open = ref(args.open)
-      const rules = Array.from({ length: 12 }, (_, index) => `§${index + 1}. Drużyna musi stawić się na mecz najpóźniej 10 minut przed startem, inaczej przegrywa walkowerem.`)
+      const rules = Array.from(
+        { length: 12 },
+        (_, index) =>
+          `§${index + 1}. Drużyna musi stawić się na mecz najpóźniej 10 minut przed startem, inaczej przegrywa walkowerem.`,
+      )
       return { args, open, rules }
     },
     template: `

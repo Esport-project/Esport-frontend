@@ -28,7 +28,12 @@ describe('Tabs', () => {
     const wrapper = mountTabs()
     const list = wrapper.find('[role="tablist"]')
     expect(list.attributes('aria-label')).toBe('Sekcje ligi')
-    expect(wrapper.findAll('[role="tab"]').map((tab) => tab.text())).toEqual(['Tabela', 'Terminarz', 'Drużyny', 'Regulamin'])
+    expect(wrapper.findAll('[role="tab"]').map((tab) => tab.text())).toEqual([
+      'Tabela',
+      'Terminarz',
+      'Drużyny',
+      'Regulamin',
+    ])
   })
 
   it('oznacza aktywną zakładkę', () => {

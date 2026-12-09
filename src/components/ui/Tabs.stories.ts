@@ -9,7 +9,10 @@ const leagueTabs = [
   { value: 'rules', label: 'Regulamin' },
 ]
 
-const roundTabs = Array.from({ length: 9 }, (_, index) => ({ value: `round-${index + 1}`, label: `Kolejka ${index + 1}` }))
+const roundTabs = Array.from({ length: 9 }, (_, index) => ({
+  value: `round-${index + 1}`,
+  label: `Kolejka ${index + 1}`,
+}))
 
 const meta = {
   title: 'UI/Tabs',
