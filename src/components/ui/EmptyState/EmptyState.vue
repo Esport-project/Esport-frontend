@@ -17,13 +17,13 @@ const headingTag = computed(() => `h${props.headingLevel}`)
 
 <template>
   <section class="flex flex-col items-center gap-3 px-4 py-10 text-center">
-    <div v-if="$slots.icon" class="text-slate-600" aria-hidden="true">
+    <div v-if="$slots.icon" class="text-fg-muted" aria-hidden="true">
       <slot name="icon" />
     </div>
-    <component :is="headingTag" class="text-lg font-semibold text-slate-900">
+    <component :is="headingTag" class="text-h2 text-fg-primary">
       {{ title }}
     </component>
-    <p v-if="description" class="max-w-md text-sm text-slate-700">
+    <p v-if="description" class="max-w-md text-body text-fg-muted">
       {{ description }}
     </p>
     <div v-if="$slots.actions" class="mt-2 flex flex-wrap justify-center gap-2">

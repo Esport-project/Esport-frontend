@@ -42,7 +42,7 @@ const disabledClasses: Record<Variant, string> = {
 const sizeClasses: Record<Size, string> = {
   sm: 'h-9 gap-2 px-4 text-label',
   md: 'h-11 gap-2 px-5 text-label',
-  lg: 'h-13 gap-2 px-6 text-body font-bold',
+  lg: 'h-13 gap-2 px-7 text-body font-medium',
 }
 
 const iconOnlySizeClasses: Record<Size, string> = {
@@ -52,7 +52,7 @@ const iconOnlySizeClasses: Record<Size, string> = {
 }
 
 const classes = computed(() => [
-  'inline-flex shrink-0 items-center justify-center rounded-lg whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
+  'inline-flex shrink-0 items-center justify-center rounded-full whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
   iconOnly.value ? iconOnlySizeClasses[props.size] : sizeClasses[props.size],
   props.disabled ? ['cursor-not-allowed', disabledClasses[props.variant]] : variantClasses[props.variant],
   props.loading && 'cursor-progress',

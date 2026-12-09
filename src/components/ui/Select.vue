@@ -39,7 +39,7 @@ const selectedIndex = computed(() => props.options.findIndex((option) => option.
 const selectedOption = computed(() => props.options[selectedIndex.value])
 
 const triggerClasses = computed(() => [
-  'flex h-11 w-full items-center gap-2 rounded-lg border bg-surface-default px-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
+  'flex h-11 w-full items-center gap-2 rounded-xl border bg-surface-default px-4 text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
   props.disabled
     ? 'cursor-not-allowed border-line-default bg-surface-subtle'
     : props.error
@@ -203,7 +203,7 @@ function onKeydown(event: KeyboardEvent) {
         ref="listRef"
         role="listbox"
         :aria-labelledby="`${id}-label`"
-        class="absolute inset-x-0 top-full z-10 mt-1 max-h-64 overflow-y-auto rounded-lg border border-line-default bg-surface-raised py-1"
+        class="absolute inset-x-0 top-full z-10 mt-2 max-h-64 overflow-y-auto rounded-xl border border-line-default bg-surface-raised p-1 shadow-lg"
       >
         <li
           v-for="(option, index) in options"
@@ -212,11 +212,11 @@ function onKeydown(event: KeyboardEvent) {
           role="option"
           :aria-selected="index === selectedIndex"
           :aria-disabled="option.disabled || undefined"
-          class="flex items-center gap-2 px-4 py-2.5 text-body"
+          class="flex items-center gap-2 rounded-lg px-3 py-2.5 text-body"
           :class="[
             option.disabled ? 'cursor-not-allowed text-fg-disabled' : 'cursor-pointer text-fg-primary',
             index === activeIndex && 'bg-brand-subtle',
-            index === selectedIndex && 'font-bold text-brand-fg',
+            index === selectedIndex && 'font-semibold text-brand-fg',
           ]"
           @mousedown.prevent
           @mousemove="!option.disabled && (activeIndex = index)"

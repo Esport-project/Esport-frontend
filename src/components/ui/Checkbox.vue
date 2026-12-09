@@ -30,7 +30,7 @@ const id = useId()
         type="checkbox"
         :name="name"
         :disabled="disabled"
-        class="peer absolute inset-0 size-full cursor-[inherit] appearance-none rounded border-2 border-line-strong bg-surface-default transition-colors checked:border-brand-default checked:bg-brand-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus enabled:group-hover:border-fg-primary enabled:checked:group-hover:border-brand-hover enabled:checked:group-hover:bg-brand-hover disabled:border-line-default disabled:bg-surface-subtle disabled:checked:border-fg-disabled disabled:checked:bg-fg-disabled"
+        class="peer absolute inset-0 size-full cursor-[inherit] appearance-none rounded-md border-2 border-line-strong bg-surface-default transition-colors checked:border-brand-default checked:bg-brand-default focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus enabled:group-hover:border-fg-primary enabled:checked:group-hover:border-brand-hover enabled:checked:group-hover:bg-brand-hover disabled:border-line-default disabled:bg-surface-subtle disabled:checked:border-fg-disabled disabled:checked:bg-fg-disabled"
       />
       <svg
         class="pointer-events-none relative size-3.5 text-fg-on-brand opacity-0 peer-checked:opacity-100"

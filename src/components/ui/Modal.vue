@@ -97,7 +97,7 @@ onBeforeUnmount(() => {
         aria-modal="true"
         :aria-labelledby="`${id}-title`"
         tabindex="-1"
-        class="relative flex max-h-full w-full max-w-md flex-col rounded-xl border border-line-default bg-surface-default text-fg-primary shadow-xl outline-none"
+        class="relative flex max-h-full w-full max-w-md flex-col rounded-3xl border border-line-default bg-surface-default text-fg-primary shadow-2xl outline-none"
       >
         <div class="flex items-start gap-3 p-6 pb-4">
           <h2 :id="`${id}-title`" class="min-w-0 flex-1 text-h3">{{ title }}</h2>
