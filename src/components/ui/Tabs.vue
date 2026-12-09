@@ -31,7 +31,7 @@ function findEnabled(start: number, step: number) {
 
 async function onKeydown(event: KeyboardEvent) {
   const current = props.tabs.findIndex((tab) => tab.value === model.value)
-  let next = -1
+  let next: number
   if (event.key === 'ArrowRight') next = findEnabled(current + 1, 1)
   else if (event.key === 'ArrowLeft') next = findEnabled(current - 1, -1)
   else if (event.key === 'Home') next = findEnabled(0, 1)
