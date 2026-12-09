@@ -60,14 +60,25 @@ async function onKeydown(event: KeyboardEvent) {
           :tabindex="tab.value === model ? 0 : -1"
           :disabled="tab.disabled"
           class="-mb-px h-11 shrink-0 whitespace-nowrap border-b-2 px-4 text-label transition-colors focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-line-focus disabled:cursor-not-allowed disabled:text-fg-disabled"
-          :class="tab.value === model ? 'border-brand-default text-brand-fg' : 'border-transparent text-fg-secondary hover:border-line-strong hover:text-fg-primary'"
+          :class="
+            tab.value === model
+              ? 'border-brand-default text-brand-fg'
+              : 'border-transparent text-fg-secondary hover:border-line-strong hover:text-fg-primary'
+          "
           @click="select(tab)"
         >
           {{ tab.label }}
         </button>
       </div>
     </div>
-    <div v-if="$slots.default" :id="`${id}-panel`" role="tabpanel" :aria-labelledby="`${id}-tab-${model}`" tabindex="0" class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus">
+    <div
+      v-if="$slots.default"
+      :id="`${id}-panel`"
+      role="tabpanel"
+      :aria-labelledby="`${id}-tab-${model}`"
+      tabindex="0"
+      class="focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
+    >
       <slot :active="model" />
     </div>
   </div>

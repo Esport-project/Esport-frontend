@@ -17,7 +17,8 @@ const id = useId()
 const dialog = ref<HTMLElement | null>(null)
 let opener: HTMLElement | null = null
 
-const focusableSelector = 'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+const focusableSelector =
+  'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
 
 function focusableElements() {
   return Array.from(dialog.value?.querySelectorAll<HTMLElement>(focusableSelector) ?? [])
@@ -125,7 +126,10 @@ onBeforeUnmount(() => {
         <div class="overflow-y-auto px-6 pb-6 text-body-sm text-fg-secondary">
           <slot />
         </div>
-        <div v-if="$slots.footer" class="flex flex-col-reverse gap-2 border-t border-line-default px-6 py-4 sm:flex-row sm:justify-end">
+        <div
+          v-if="$slots.footer"
+          class="flex flex-col-reverse gap-2 border-t border-line-default px-6 py-4 sm:flex-row sm:justify-end"
+        >
           <slot name="footer" />
         </div>
       </div>
