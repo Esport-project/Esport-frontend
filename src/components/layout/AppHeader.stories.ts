@@ -26,3 +26,13 @@ type Story = StoryObj<typeof meta>
 export const Guest: Story = {}
 
 export const LoggedIn: Story = { args: { user } }
+
+export const DesktopGuest: Story = {
+  globals: { viewport: { value: 'desktop', isRotated: false } },
+}
+
+export const DesktopLoggedIn: Story = {
+  args: { user },
+  globals: { viewport: { value: 'desktop', isRotated: false } },
+  parameters: { route: '/mecze' },
+}
