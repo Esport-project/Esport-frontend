@@ -4,12 +4,14 @@ import { computed, ref, watch } from 'vue'
 export interface AvatarProps {
   name: string
   src?: string | null
-  size?: 'xs' | 'sm' | 'md' | 'lg' | 'xl'
+  size?: 'xs' | 'sm' | 'md' | 'lg'
+  loading?: boolean
 }
 
 const props = withDefaults(defineProps<AvatarProps>(), {
   src: null,
   size: 'md',
+  loading: false,
 })
 
 const failed = ref(false)
@@ -38,14 +40,25 @@ const sizeClasses: Record<NonNullable<AvatarProps['size']>, string> = {
   sm: 'h-8 w-8 text-caption',
   md: 'h-10 w-10 text-label',
   lg: 'h-12 w-12 text-label',
-  xl: 'h-16 w-16 text-label',
 }
 </script>
 
 <template>
   <span
+    v-if="loading"
+    class="inline-block shrink-0 animate-pulse bg-surface-subtle motion-reduce:animate-none rounded-full"
+    :class="sizeClasses[size]"
+    role="status"
+    :aria-label="`Ładowanie: ${name}`"
+    data-testid="avatar-loading"
+  />
+  <span
+    v-else
     class="inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full"
-    :class="[sizeClasses[size], showImage ? '' : 'border border-current font-semibold text-fg-muted']"
+    :class="[
+      sizeClasses[size],
+      showImage ? '' : 'border border-line-default bg-surface-subtle font-semibold text-fg-muted',
+    ]"
     :role="showImage ? undefined : 'img'"
     :aria-label="showImage ? undefined : name"
     data-testid="avatar"
