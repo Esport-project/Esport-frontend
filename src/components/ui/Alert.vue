@@ -47,7 +47,7 @@ const role = computed(() => (props.tone === 'danger' || props.tone === 'warning'
 </script>
 
 <template>
-  <div :role="role" class="flex gap-3 rounded-lg border p-4 text-fg-primary" :class="toneClasses[tone]">
+  <div :role="role" class="flex gap-3 rounded-2xl border p-4 text-fg-primary" :class="toneClasses[tone]">
     <svg
       class="size-5 shrink-0"
       :class="iconClasses[tone]"
