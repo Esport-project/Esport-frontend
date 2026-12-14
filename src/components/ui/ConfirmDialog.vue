@@ -65,8 +65,15 @@ function cancel() {
       </div>
     </div>
     <template #footer>
-      <Button variant="secondary" :disabled="loading" :autofocus="variant === 'danger'" @click="cancel">{{ cancelLabel }}</Button>
-      <Button :variant="variant === 'danger' ? 'danger' : 'primary'" :loading="loading" :autofocus="variant !== 'danger'" @click="emit('confirm')">
+      <Button variant="secondary" :disabled="loading" :autofocus="variant === 'danger'" @click="cancel">{{
+        cancelLabel
+      }}</Button>
+      <Button
+        :variant="variant === 'danger' ? 'danger' : 'primary'"
+        :loading="loading"
+        :autofocus="variant !== 'danger'"
+        @click="emit('confirm')"
+      >
         {{ confirmLabel }}
       </Button>
     </template>

@@ -46,7 +46,9 @@ describe('BracketMatch', () => {
   })
 
   it('wyróżnia zwycięzcę pogrubieniem, ikoną i tekstem dla czytnika', () => {
-    const wrapper = mountMatch({ match: match({ status: 'finished', home_score: 1, away_score: 2, winner_team_id: 2 }) })
+    const wrapper = mountMatch({
+      match: match({ status: 'finished', home_score: 1, away_score: 2, winner_team_id: 2 }),
+    })
     const [home, away] = wrapper.findAll('li')
     expect(away.attributes('data-winner')).toBe('true')
     expect(away.find('span').classes()).toContain('font-bold')
@@ -71,8 +73,12 @@ describe('BracketMatch', () => {
   })
 
   it('pokazuje status sporu i czekania na potwierdzenie', () => {
-    expect(mountMatch({ match: match({ status: 'disputed', home_score: 2, away_score: 1 }) }).text()).toContain('Spór o wynik')
-    expect(mountMatch({ match: match({ status: 'awaiting_confirmation', home_score: 2, away_score: 1 }) }).text()).toContain('Czeka na potwierdzenie')
+    expect(mountMatch({ match: match({ status: 'disputed', home_score: 2, away_score: 1 }) }).text()).toContain(
+      'Spór o wynik',
+    )
+    expect(
+      mountMatch({ match: match({ status: 'awaiting_confirmation', home_score: 2, away_score: 1 }) }).text(),
+    ).toContain('Czeka na potwierdzenie')
   })
 
   it('jest linkiem, gdy dostaje adres', () => {

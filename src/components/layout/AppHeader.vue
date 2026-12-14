@@ -14,7 +14,9 @@ const route = useRoute()
 </script>
 
 <template>
-  <header class="sticky top-0 z-10 border-b border-line-default bg-surface-canvas/80 backdrop-blur-xl backdrop-saturate-150">
+  <header
+    class="sticky top-0 z-10 border-b border-line-default bg-surface-canvas/80 backdrop-blur-xl backdrop-saturate-150"
+  >
     <div class="mx-auto flex h-13 w-full max-w-260 items-center justify-between gap-6 px-4 lg:px-10">
       <AppLogo />
       <nav aria-label="Menu główne" class="hidden items-center gap-9 lg:flex">
@@ -24,7 +26,9 @@ const route = useRoute()
           :to="item.to"
           :aria-current="route.meta.section === item.section ? 'page' : undefined"
           class="rounded-md text-body-sm transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-line-focus"
-          :class="route.meta.section === item.section ? 'font-medium text-fg-primary' : 'text-fg-muted hover:text-fg-primary'"
+          :class="
+            route.meta.section === item.section ? 'font-medium text-fg-primary' : 'text-fg-muted hover:text-fg-primary'
+          "
         >
           {{ item.label }}
         </RouterLink>
@@ -37,7 +41,10 @@ const route = useRoute()
         class="flex size-11 items-center justify-center rounded-full focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
       >
         <img v-if="user.avatar_url" :src="user.avatar_url" alt="" class="size-8 rounded-full object-cover" />
-        <span v-else class="flex size-8 items-center justify-center rounded-full bg-surface-subtle text-caption text-fg-primary">
+        <span
+          v-else
+          class="flex size-8 items-center justify-center rounded-full bg-surface-subtle text-caption text-fg-primary"
+        >
           {{ initials(user.name) }}
         </span>
       </RouterLink>

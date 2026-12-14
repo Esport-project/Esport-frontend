@@ -43,19 +43,43 @@ const arrowClasses =
 
 <template>
   <nav v-if="last > 1" :aria-label="label" class="flex items-center justify-center gap-1">
-    <button type="button" :class="arrowClasses" :disabled="current <= 1" aria-label="Poprzednia strona" @click="go(current - 1)">
-      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button
+      type="button"
+      :class="arrowClasses"
+      :disabled="current <= 1"
+      aria-label="Poprzednia strona"
+      @click="go(current - 1)"
+    >
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d="m15 6-6 6 6 6" />
       </svg>
     </button>
     <ul class="hidden items-center gap-1 sm:flex">
       <li v-for="(page, index) in pages" :key="page === 'gap' ? `gap-${index}` : page">
-        <span v-if="page === 'gap'" class="inline-flex size-11 items-center justify-center text-label text-fg-muted" aria-hidden="true">...</span>
+        <span
+          v-if="page === 'gap'"
+          class="inline-flex size-11 items-center justify-center text-label text-fg-muted"
+          aria-hidden="true"
+          >...</span
+        >
         <button
           v-else
           type="button"
           class="inline-flex size-11 items-center justify-center rounded-lg font-mono text-label transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus"
-          :class="page === current ? 'bg-brand-default text-fg-on-brand' : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg-primary'"
+          :class="
+            page === current
+              ? 'bg-brand-default text-fg-on-brand'
+              : 'text-fg-secondary hover:bg-surface-subtle hover:text-fg-primary'
+          "
           :aria-current="page === current ? 'page' : undefined"
           :aria-label="`Strona ${page}`"
           @click="go(page)"
@@ -65,8 +89,23 @@ const arrowClasses =
       </li>
     </ul>
     <p class="px-3 text-label text-fg-secondary sm:hidden">Strona {{ current }} z {{ last }}</p>
-    <button type="button" :class="arrowClasses" :disabled="current >= last" aria-label="Następna strona" @click="go(current + 1)">
-      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <button
+      type="button"
+      :class="arrowClasses"
+      :disabled="current >= last"
+      aria-label="Następna strona"
+      @click="go(current + 1)"
+    >
+      <svg
+        class="size-5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
         <path d="m9 6 6 6-6 6" />
       </svg>
     </button>
