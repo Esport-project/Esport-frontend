@@ -35,7 +35,10 @@ const loading = ref(true)
 const error = ref(false)
 let lastRequest = 0
 
-const gameOptions = computed(() => [{ value: '', label: 'Wszystkie gry' }, ...games.value.map((item) => ({ value: item.slug, label: item.name }))])
+const gameOptions = computed(() => [
+  { value: '', label: 'Wszystkie gry' },
+  ...games.value.map((item) => ({ value: item.slug, label: item.name })),
+])
 
 const hasFilters = computed(() => !!game.value || formats.value.length > 0 || statuses.value.length > 0)
 
@@ -95,7 +98,9 @@ onMounted(async () => {
 
 const chipClasses = (active: boolean) => [
   'inline-flex h-11 shrink-0 items-center rounded-full border px-4 text-label whitespace-nowrap transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
-  active ? 'border-brand-default bg-brand-subtle text-brand-fg' : 'border-line-default bg-surface-default text-fg-secondary hover:border-line-strong hover:text-fg-primary',
+  active
+    ? 'border-brand-default bg-brand-subtle text-brand-fg'
+    : 'border-line-default bg-surface-default text-fg-secondary hover:border-line-strong hover:text-fg-primary',
 ]
 </script>
 
@@ -167,13 +172,23 @@ const chipClasses = (active: boolean) => [
     </aside>
 
     <section class="min-w-0 flex-1" aria-label="Lista rozgrywek" :aria-busy="loading">
-      <Alert v-if="error" tone="danger" title="Nie udało się wczytać rozgrywek" action-label="Spróbuj ponownie" @action="load">
+      <Alert
+        v-if="error"
+        tone="danger"
+        title="Nie udało się wczytać rozgrywek"
+        action-label="Spróbuj ponownie"
+        @action="load"
+      >
         Sprawdź połączenie z internetem i spróbuj jeszcze raz.
       </Alert>
       <div v-else-if="loading" class="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
         <CompetitionCard v-for="index in 6" :key="index" loading :class="index > 3 && 'hidden md:flex'" />
       </div>
-      <EmptyState v-else-if="competitions.length === 0" title="Brak rozgrywek dla wybranych filtrów" description="Zmień filtry albo wyczyść je, żeby zobaczyć wszystkie rozgrywki.">
+      <EmptyState
+        v-else-if="competitions.length === 0"
+        title="Brak rozgrywek dla wybranych filtrów"
+        description="Zmień filtry albo wyczyść je, żeby zobaczyć wszystkie rozgrywki."
+      >
         <template v-if="hasFilters" #actions>
           <Button variant="secondary" @click="clearFilters">Wyczyść filtry</Button>
         </template>

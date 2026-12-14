@@ -62,7 +62,9 @@ describe('CompetitionCard', () => {
   })
 
   it('pokazuje logo gry, gdy jest dostępne', () => {
-    const wrapper = mountCard({ competition: competition({ game: { id: 1, name: 'Counter-Strike 2', slug: 'cs2', logo_url: '/cs2.png' } }) })
+    const wrapper = mountCard({
+      competition: competition({ game: { id: 1, name: 'Counter-Strike 2', slug: 'cs2', logo_url: '/cs2.png' } }),
+    })
     expect(wrapper.find('img').attributes('src')).toBe('/cs2.png')
   })
 

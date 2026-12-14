@@ -47,14 +47,26 @@ const deadline = computed(() => {
 </script>
 
 <template>
-  <div v-if="loading || !competition" class="flex flex-col gap-4 rounded-lg border border-line-default bg-surface-default p-4">
+  <div
+    v-if="loading || !competition"
+    class="flex flex-col gap-4 rounded-lg border border-line-default bg-surface-default p-4"
+  >
     <Skeleton variant="rect" width="2.5rem" height="2.5rem" label="Ładowanie rozgrywek" />
     <Skeleton :lines="3" label="" />
   </div>
   <article v-else class="flex flex-col gap-4 rounded-lg border border-line-default bg-surface-default p-4">
     <div class="flex items-start gap-3">
-      <img v-if="competition.game.logo_url" :src="competition.game.logo_url" alt="" class="size-10 shrink-0 rounded-md object-cover" />
-      <span v-else class="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-subtle font-mono text-caption text-brand-fg" aria-hidden="true">
+      <img
+        v-if="competition.game.logo_url"
+        :src="competition.game.logo_url"
+        alt=""
+        class="size-10 shrink-0 rounded-md object-cover"
+      />
+      <span
+        v-else
+        class="inline-flex size-10 shrink-0 items-center justify-center rounded-md bg-brand-subtle font-mono text-caption text-brand-fg"
+        aria-hidden="true"
+      >
         {{ gameInitials }}
       </span>
       <div class="min-w-0 flex-1">
@@ -63,8 +75,13 @@ const deadline = computed(() => {
       </div>
     </div>
     <div class="flex flex-wrap items-center gap-2">
-      <span class="inline-flex h-6 items-center rounded-full border px-2.5 text-caption" :class="status?.classes">{{ status?.label }}</span>
-      <span class="inline-flex h-6 items-center rounded-full border border-line-default px-2.5 text-caption text-fg-secondary">{{ formatLabel }}</span>
+      <span class="inline-flex h-6 items-center rounded-full border px-2.5 text-caption" :class="status?.classes">{{
+        status?.label
+      }}</span>
+      <span
+        class="inline-flex h-6 items-center rounded-full border border-line-default px-2.5 text-caption text-fg-secondary"
+        >{{ formatLabel }}</span
+      >
     </div>
     <dl class="grid grid-cols-2 gap-2 text-body-sm">
       <div>

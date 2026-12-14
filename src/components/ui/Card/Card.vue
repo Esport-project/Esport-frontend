@@ -29,11 +29,7 @@ const classes = computed(() => {
     base,
     'cursor-pointer select-none',
     'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
-    props.disabled
-      ? 'cursor-not-allowed opacity-50'
-      : props.selected
-        ? 'ring-2 ring-brand-default'
-        : 'hover:shadow-lg',
+    props.disabled ? 'cursor-not-allowed opacity-50' : props.selected ? 'ring-2 ring-brand-default' : 'hover:shadow-lg',
   ]
 })
 

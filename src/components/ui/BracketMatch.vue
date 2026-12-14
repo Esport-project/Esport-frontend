@@ -67,7 +67,10 @@ const label = computed(() => {
 </script>
 
 <template>
-  <div v-if="loading || !match" class="flex w-full flex-col gap-3 rounded-lg border border-line-default bg-surface-default p-3">
+  <div
+    v-if="loading || !match"
+    class="flex w-full flex-col gap-3 rounded-lg border border-line-default bg-surface-default p-3"
+  >
     <Skeleton :lines="3" height="1rem" label="Ładowanie meczu" />
   </div>
   <component
@@ -78,18 +81,29 @@ const label = computed(() => {
     class="flex w-full flex-col gap-2 rounded-lg border bg-surface-default p-3 transition-colors"
     :class="[
       match.status === 'live' ? 'border-danger-line' : 'border-line-default',
-      to && 'hover:border-line-strong hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
+      to &&
+        'hover:border-line-strong hover:bg-surface-subtle focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
     ]"
   >
     <div class="flex h-4 items-center">
       <LiveIndicator v-if="match.status === 'live'" size="sm" />
-      <span v-else class="text-caption" :class="match.status === 'disputed' ? 'text-warning-fg' : 'text-fg-muted'">{{ statusText }}</span>
+      <span v-else class="text-caption" :class="match.status === 'disputed' ? 'text-warning-fg' : 'text-fg-muted'">{{
+        statusText
+      }}</span>
     </div>
     <ul class="flex flex-col gap-1">
       <li v-for="row in rows" :key="row.key" class="flex items-center gap-2" :data-winner="row.winner || undefined">
         <span
           class="min-w-0 flex-1 truncate text-body-sm"
-          :class="!row.team ? 'italic text-fg-muted' : row.winner ? 'font-bold text-fg-primary' : match.winner_team_id ? 'text-fg-secondary' : 'text-fg-primary'"
+          :class="
+            !row.team
+              ? 'italic text-fg-muted'
+              : row.winner
+                ? 'font-bold text-fg-primary'
+                : match.winner_team_id
+                  ? 'text-fg-secondary'
+                  : 'text-fg-primary'
+          "
         >
           {{ row.team?.name ?? (isBye ? 'Wolny los' : 'Do ustalenia') }}
         </span>

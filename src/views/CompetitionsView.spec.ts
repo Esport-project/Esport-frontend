@@ -69,17 +69,26 @@ describe('CompetitionsView', () => {
     await chip(wrapper, 'W trakcie').trigger('click')
     await settle(wrapper)
     expect(wrapper.text()).toContain('Brak rozgrywek dla wybranych filtrów')
-    const clear = wrapper.findAll('button').find((button) => button.text() === 'Wyczyść filtry' && !button.element.closest('aside'))
+    const clear = wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Wyczyść filtry' && !button.element.closest('aside'))
     await clear!.trigger('click')
     await settle(wrapper)
     expect(cardNames(wrapper)).toHaveLength(7)
   })
 
   it('pokazuje błąd i pozwala spróbować ponownie', async () => {
-    server.use(http.get(`${apiUrl}/competitions`, () => HttpResponse.json({ message: 'Server Error.' }, { status: 500 }), { once: true }))
+    server.use(
+      http.get(`${apiUrl}/competitions`, () => HttpResponse.json({ message: 'Server Error.' }, { status: 500 }), {
+        once: true,
+      }),
+    )
     const wrapper = await mountView()
     expect(wrapper.text()).toContain('Nie udało się wczytać rozgrywek')
-    await wrapper.findAll('button').find((button) => button.text() === 'Spróbuj ponownie')!.trigger('click')
+    await wrapper
+      .findAll('button')
+      .find((button) => button.text() === 'Spróbuj ponownie')!
+      .trigger('click')
     await settle(wrapper)
     expect(cardNames(wrapper)).toHaveLength(7)
   })

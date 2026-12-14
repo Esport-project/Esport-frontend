@@ -6,7 +6,10 @@ const route = useRoute()
 </script>
 
 <template>
-  <nav aria-label="Menu główne" class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line-default bg-surface-canvas/80 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 lg:hidden">
+  <nav
+    aria-label="Menu główne"
+    class="fixed inset-x-0 bottom-0 z-10 grid grid-cols-4 border-t border-line-default bg-surface-canvas/80 pb-[env(safe-area-inset-bottom)] backdrop-blur-xl backdrop-saturate-150 lg:hidden"
+  >
     <RouterLink
       v-for="item in navItems"
       :key="item.to"
