@@ -27,7 +27,7 @@ const errorId = `${id}-error`
 const hasIcon = computed(() => !!slots.icon)
 
 const wrapperClasses = computed(() => [
-  'flex h-11 items-center gap-2 rounded-lg border bg-surface-default px-4 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus',
+  'flex h-11 items-center gap-2 rounded-xl border bg-surface-default px-4 transition-colors focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-line-focus',
   props.disabled
     ? 'cursor-not-allowed border-line-default bg-surface-subtle'
     : props.error

@@ -22,18 +22,18 @@ const emit = defineEmits<{
 const isInteractive = computed(() => props.variant === 'interactive')
 
 const classes = computed(() => {
-  const base = 'relative rounded-lg border bg-white text-slate-900 p-4 transition-colors'
-  if (!isInteractive.value) return [base, 'border-slate-300']
+  const base = 'relative rounded-2xl bg-surface-default p-5 text-fg-primary transition-shadow'
+  if (!isInteractive.value) return [base]
 
   return [
     base,
     'cursor-pointer select-none',
-    'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-indigo-700',
+    'focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-line-focus',
     props.disabled
-      ? 'cursor-not-allowed opacity-50 border-slate-300'
+      ? 'cursor-not-allowed opacity-50'
       : props.selected
-        ? 'border-indigo-700 ring-2 ring-indigo-700 bg-indigo-50'
-        : 'border-slate-300 hover:border-slate-500 hover:bg-slate-50',
+        ? 'ring-2 ring-brand-default'
+        : 'hover:shadow-lg',
   ]
 })
 
@@ -64,7 +64,7 @@ function onKeydown(event: KeyboardEvent) {
   >
     <svg
       v-if="isInteractive && selected"
-      class="absolute right-2 top-2 h-5 w-5 text-indigo-700"
+      class="absolute right-3 top-3 h-5 w-5 text-brand-fg"
       viewBox="0 0 20 20"
       fill="currentColor"
       aria-hidden="true"
@@ -77,11 +77,11 @@ function onKeydown(event: KeyboardEvent) {
       />
     </svg>
 
-    <div v-if="$slots.header" class="mb-3 font-semibold">
+    <div v-if="$slots.header" class="mb-3 text-h3">
       <slot name="header" />
     </div>
     <slot />
-    <div v-if="$slots.footer" class="mt-3 border-t border-slate-200 pt-3 text-sm text-slate-700">
+    <div v-if="$slots.footer" class="mt-4 border-t border-line-default pt-4 text-body-sm text-fg-muted">
       <slot name="footer" />
     </div>
   </component>

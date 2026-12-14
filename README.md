@@ -4,8 +4,8 @@ Web application for the esports leagues and tournaments platform. A team project
 
 Related repositories:
 
-- project documentation: https://github.com/Mallinowo/Esport-backend/tree/main/docs
-- backend (REST API): https://github.com/Mallinowo/Esport-backend
+- project documentation: https://github.com/Esport-project/Esport-backend/tree/main/docs
+- backend (REST API): https://github.com/Esport-project/Esport-backend
 
 ## Interface design
 
@@ -25,7 +25,7 @@ The application talks to the backend only through the REST API and WebSocket. Th
 Requirements: Node.js 22.12 or newer and npm.
 
 ```bash
-git clone https://github.com/Mallinowo/Esport-frontend.git
+git clone https://github.com/Esport-project/Esport-frontend.git
 cd Esport-frontend
 cp .env.example .env
 npm install
